@@ -10,6 +10,13 @@ const COMPETITIONS = [
     url: 'https://satcompetition.github.io/',
     results: [
       {
+        year: 2026,
+        tool: '<a href="https://github.com/dezhangxd/PRS-MergeSat-L">PRS-MergeSat</a>',
+        track: { en: 'Parallel Track (ALL / UNSAT / SAT)', zh: '并行主赛道（ALL / UNSAT / SAT）' },
+        award: { en: '🥈🥈🥉 2nd Place × 2, 3rd Place × 1', zh: '🥈🥈🥉 亚军 × 2、季军 × 1' },
+        proof: 'https://satcompetition.github.io/2026/downloads/satcomp26slides.pdf'
+      },
+      {
         year: 2025,
         tool: '<a href="https://github.com/shaowei-cai-group/PRS-sc25">PRS</a>',
         track: { en: 'Parallel Track', zh: '并行组' },

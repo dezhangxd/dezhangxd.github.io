@@ -6,16 +6,16 @@ const PROFILE = {
   nameEn: 'Xindi Zhang',
   nameZh: '张昕荻',
   title: {
-    en: 'Specially Appointed Assistant Professor & Post-Doctor',
-    zh: '特别研究助理 & 博士后 & 重点实验室副书记'
+    en: 'Associate Professor',
+    zh: '副研究员 & 重点实验室副书记'
   },
   affiliation: {
     en: '<a href="http://www.iscas.ac.cn" target="_blank">Institute of Software, Chinese Academy of Sciences (ISCAS)</a>',
     zh: '<a href="http://www.iscas.ac.cn" target="_blank">中国科学院软件研究所</a>'
   },
   lab: {
-    en: '<a href="http://solver.ios.ac.cn/" target="_blank">Constraint Solving Lab</a> · <a href="http://klss.ios.ac.cn/" target="_blank">Key Lab of System Software (CAS)</a><span class="lab-extra"> · <a href="https://lcs.ios.ac.cn/" target="_blank">State Key Lab of Computer Science</a></span>',
-    zh: '<a href="http://solver.ios.ac.cn/" target="_blank">约束求解实验室</a> · <a href="http://klss.ios.ac.cn/" target="_blank">基础软件与系统重点实验室（中科院）</a><span class="lab-extra"> · <a href="https://lcs.ios.ac.cn/" target="_blank">计算机科学国家重点实验室</a></span>'
+    en: '<a href="http://solver.ios.ac.cn/" target="_blank">Constraint Solving Lab</a> · <a href="http://klss.ios.ac.cn/" target="_blank">Key Lab of System Software (CAS)</a>',
+    zh: '<a href="http://solver.ios.ac.cn/" target="_blank">约束求解与决策智能研究中心</a> · <a href="http://klss.ios.ac.cn/" target="_blank">基础软件与系统重点实验室（中科院）</a>'
   },
   advisor: {
     en: 'Group led by <a href="http://people.ucas.ac.cn/~caisw" target="_blank">Prof. Shaowei Cai</a>',
@@ -27,30 +27,43 @@ const PROFILE = {
   googleScholar: 'https://scholar.google.com.hk/citations?user=eRVlyBEAAAAJ&hl=zh-CN',
   orcid: 'https://orcid.org/0000-0001-5541-7194',
   avatar: 'images/avatar.png',
+  lastUpdated: '2026-12-12',
 
   bioEn: [
-    'My research interests are <a href="https://en.wikipedia.org/wiki/Boolean_satisfiability_problem" target="_blank">SAT</a>, <a href="https://en.wikipedia.org/wiki/Satisfiability_modulo_theories" target="_blank">SMT</a>, <a href="https://en.wikipedia.org/wiki/Electronic_design_automation" target="_blank">EDA</a> formal verification.'
+    'My research interests are <span style="color:#dc2626">constraint solving</span>, <span style="color:#dc2626">formal methods</span>, <span style="color:#dc2626">EDA</span>, and <span style="color:#dc2626">agent security</span>.'
   ],
   bioZh: [
-    '研究方向包括 <a href="https://en.wikipedia.org/wiki/Boolean_satisfiability_problem" target="_blank">SAT</a>、<a href="https://en.wikipedia.org/wiki/Satisfiability_modulo_theories" target="_blank">SMT</a>、<a href="https://en.wikipedia.org/wiki/Electronic_design_automation" target="_blank">EDA</a> 形式化验证。'
+    '研究方向包括 <span style="color:#dc2626">约束求解</span>、<span style="color:#dc2626">形式化方法</span>、<span style="color:#dc2626">EDA</span>、<span style="color:#dc2626">Agent 安全</span>。'
   ],
   highlightsEn: [
     'SAT Association "Fahiem Bacchus PhD Thesis Award" (<span style="color:#dc2626">first from Asia</span>), SAT Conference "Best Paper Award" (<span style="color:#dc2626">first from Asia</span>)',
     'International SAT, SMT, FLoC Competitions <span style="color:#dc2626">champion</span> 20+, including the <span style="color:#dc2626">first Chinese</span> SMT competition championship',
     'Developer of high-performance open-source parallel formal verification tools; contributor to EDA² "Computing Power Infrastructure White Paper"',
-    'SAT and EDA tools adopted by Huawei and multiple EDA companies'
+    'SAT and EDA tools adopted by HW and multiple EDA companies'
   ],
   highlightsZh: [
     '国际SAT协会"最佳博士论文奖"（<span style="color:#dc2626">亚洲首个</span>），国际SAT会议"最佳论文奖"（<span style="color:#dc2626">亚洲首个</span>）',
     '国际SAT、SMT、FLoC等<span style="color:#dc2626">冠军</span>20+项，<span style="color:#dc2626">中国首个</span>国际SMT比赛冠军',
     '高性能开源并行形式化验证工具，参编EDA²《算力底座白皮书》',
-    'SAT及EDA工具落地华为及多家EDA企业'
-  ]
+    'SAT及EDA工具落地HW及多家EDA企业'
+  ],
+  recruiting: {
+    zh: '长期招收科研实习生、博士后、工程师，报考研究生请提前邮件联系。',
+    en: 'Recruiting research interns, postdocs, and engineers year-round. Prospective graduate students are welcome to contact me via email in advance.'
+  }
 };
 
 const EDUCATION = [
   {
-    period: { en: 'Jul. 2024 – Present', zh: '2024年7月 – 至今' },
+    period: { en: 'Nov. 2026 – Present', zh: '2026年11月 – 至今' },
+    degree: { en: 'Associate Professor', zh: '副研究员，重点实验室党支部副书记' },
+    institution: { en: 'Institute of Software, Chinese Academy of Sciences', zh: '中国科学院软件研究所' },
+    location: { en: 'Beijing, China', zh: '北京，中国' },
+    dept: { en: 'Key Lab of System Software (CAS)', zh: '基础软件与系统重点实验室' },
+    detail: { en: '', zh: '' }
+  },
+  {
+    period: { en: 'Jul. 2024 – Oct. 2026', zh: '2024年7月 – 2026年10月' },
     degree: { en: 'Specially Appointed Assistant Professor & Post-Doctor', zh: '特别研究助理，博士后，重点实验室党支部副书记' },
     institution: { en: 'Institute of Software, Chinese Academy of Sciences', zh: '中国科学院软件研究所' },
     location: { en: 'Beijing, China', zh: '北京，中国' },
@@ -79,6 +92,11 @@ const EDUCATION = [
 ];
 
 const NEWS = [
+  {
+    date: '2026.11',
+    en: '🎉 Promoted to <strong>Associate Professor</strong> at ISCAS; 2 papers accepted by <strong>AAAI 2027 (CCF-A)</strong> and 1 paper accepted by <strong>DATE 2027 (CCF-B)</strong>.',
+    zh: '🎉 晋升为中国科学院软件研究所<strong>副研究员</strong>；2篇论文被 <strong>AAAI 2027（CCF-A）</strong> 接收，1篇论文被 <strong>DATE 2027（CCF-B）</strong> 接收。'
+  },
   {
     date: '2026.02',
     en: '🎉 2 papers accepted by <strong>DAC (CCF-A)</strong> and <strong>FM (CCF-A)</strong>.',

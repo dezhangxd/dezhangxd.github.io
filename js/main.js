@@ -14,7 +14,9 @@ function renderNav() {
     { id: 'publications', href: 'publications.html', en: 'Publications', zh: '论文', collapseKey: null },
     { id: 'competitions', href: 'competitions.html', en: 'Competitions', zh: '竞赛', collapseKey: null },
     { id: 'honors', href: 'honors.html', en: 'Honors', zh: '荣誉', collapseKey: 'honors' },
-    { id: 'activities', href: 'activities.html', en: 'Others', zh: '其他', collapseKey: 'others' },
+    { id: 'projects', href: 'projects.html', en: 'Projects', zh: '项目', collapseKey: 'projects' },
+    { id: 'talks', href: 'talks.html', en: 'Talks', zh: '讲座', collapseKey: 'talks' },
+    { id: 'service', href: 'service.html', en: 'Service', zh: '服务', collapseKey: 'service' },
     { id: 'cv', href: 'cv.html', en: 'CV', zh: '简历', collapseKey: 'cv' },
   ];
   const label = p => currentLang === 'zh' ? p.zh : p.en;
@@ -57,9 +59,12 @@ function renderNav() {
 
 function renderFooter() {
   const year = new Date().getFullYear();
+  const updated = PROFILE.lastUpdated
+    ? (currentLang === 'zh' ? ` · 最后更新：${PROFILE.lastUpdated}` : ` · Last updated: ${PROFILE.lastUpdated}`)
+    : '';
   const note = currentLang === 'zh'
-    ? `© ${year} ${PROFILE.nameZh} · ${PROFILE.nameEn}`
-    : `© ${year} ${PROFILE.nameEn}`;
+    ? `© ${year} ${PROFILE.nameZh} · ${PROFILE.nameEn}${updated}`
+    : `© ${year} ${PROFILE.nameEn}${updated}`;
   document.getElementById('footer').innerHTML =
     `<footer class="site-footer">${note}</footer>`;
 }
@@ -77,6 +82,11 @@ function renderHome() {
 
   const hls = (isZh ? PROFILE.highlightsZh : PROFILE.highlightsEn)
     .map(h => `<li class="highlight-item">${h}</li>`).join('');
+
+  const recruitingText = PROFILE.recruiting ? t(PROFILE.recruiting) : '';
+  const recruitingEl = recruitingText
+    ? `<p class="recruiting-note" style="margin-top:.7rem;color:#dc2626;font-weight:500;font-size:.92rem;line-height:1.6;text-decoration:underline;text-underline-offset:3px;">${recruitingText}</p>`
+    : '';
 
   const newsItems = NEWS.map((n, i) => `
     <li class="news-item${i >= 6 ? ' hidden news-extra' : ''}">
@@ -141,6 +151,7 @@ function renderHome() {
           <div class="advisor-line">${t(PROFILE.advisor)}</div>
           <div class="bio-text">${bioParas}</div>
           <ul class="highlights-list">${hls}</ul>
+          ${recruitingEl}
         </div>
       </section>
 
@@ -550,41 +561,92 @@ function renderCompetitions() {
     </div>`;
 }
 
-// ── ACTIVITIES PAGE (News + Talks) ────────────────────────────
+// ── PROJECTS PAGE ─────────────────────────────────────────────
 
-function renderActivities() {
+function renderProjects() {
   const isZh = currentLang === 'zh';
+  const projectsData = typeof PROJECTS !== 'undefined' ? PROJECTS : [];
+  const piList = projectsData.filter(p => p.roleGroup === 'pi');
+  const partList = projectsData.filter(p => p.roleGroup !== 'pi');
 
-  // News tab — use NEWS from profile.js if available
-  const newsData = typeof NEWS !== 'undefined' ? NEWS : [];
-  const newsHtml = newsData.length > 0
-    ? newsData.map(n => `
-        <li class="news-item">
-          <span class="news-date">${n.date}</span>
-          <span class="news-text">${isZh ? n.zh : n.en}</span>
-        </li>`).join('')
-    : `<li class="news-item"><span class="news-text" style="color:var(--text-light)">${isZh ? '暂无新闻' : 'No news yet.'}</span></li>`;
-
-  // Talks tab
-  const talksData = typeof TALKS !== 'undefined' ? TALKS : [];
-  const talksHtml = talksData.map(tk => {
-    const linksArr = [];
-    if (tk.slides) linksArr.push(`<a class="pub-link pub-link-slides" href="${tk.slides}" target="_blank">🎞️ Slides</a>`);
-    if (tk.video) linksArr.push(`<a class="pub-link pub-link-video" href="${tk.video}" target="_blank">📽️ Video</a>`);
-    if (tk.book_link) linksArr.push(`<a class="pub-link pub-link-book" href="${tk.book_link}" target="_blank">📚 ${isZh ? (tk.book || '书籍') : (tk.book || 'Book')}</a>`);
-    const linksEl = linksArr.length ? `<div class="talk-links">${linksArr.join('')}</div>` : '';
+  const renderGroup = (title, items) => {
+    if (items.length === 0) return '';
+    const rows = items.map(p => {
+      const roleCls = p.roleGroup === 'pi'
+        ? 'project-role-pi'
+        : (p.roleZh === '骨干' || p.roleEn === 'Core Member' ? 'project-role-core' : 'project-role-participant');
+      const statusCls = p.status === 'ongoing' ? 'project-status-ongoing' : 'project-status-completed';
+      const statusLabel = p.status === 'ongoing'
+        ? (isZh ? '在研' : 'Ongoing')
+        : (isZh ? '已结题' : 'Completed');
+      const roleLabel = isZh ? p.roleZh : p.roleEn;
+      const fundingLabel = isZh ? p.fundingZh : p.fundingEn;
+      return `
+        <li class="project-item">
+          <div class="project-period">${p.period}</div>
+          <div class="project-body">
+            <div class="project-title">${isZh ? p.titleZh : p.titleEn}</div>
+            <div class="project-source">${isZh ? p.sourceZh : p.sourceEn}</div>
+            <div class="project-meta">
+              <span class="project-badge ${roleCls}">${roleLabel}</span>
+              <span class="project-badge ${statusCls}">${statusLabel}</span>
+              ${fundingLabel ? `<span class="project-funding">${fundingLabel}</span>` : ''}
+            </div>
+          </div>
+        </li>`;
+    }).join('');
     return `
-      <li class="talk-item">
-        <div class="talk-date">${tk.period}</div>
-        <div>
-          <div class="talk-title">"${isZh ? tk.titleZh : tk.titleEn}"</div>
-          <div class="talk-event">${isZh ? tk.eventZh : tk.eventEn}</div>
-          ${linksEl}
-        </div>
-      </li>`;
-  }).join('');
+      <section class="project-group">
+        <div class="project-group-title">${title} (${items.length})</div>
+        <ul class="project-list">${rows}</ul>
+      </section>`;
+  };
 
-  // Service tab
+  const contentHtml = projectsData.length > 0
+    ? renderGroup(isZh ? '主持项目' : 'As Principal Investigator', piList)
+      + renderGroup(isZh ? '参与项目' : 'As Core Member & Participant', partList)
+    : `<p style="color:var(--text-light);font-size:.9rem">${isZh ? '暂无项目信息' : 'No projects listed yet.'}</p>`;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-container">
+      ${contentHtml}
+    </div>`;
+}
+
+// ── TALKS PAGE ────────────────────────────────────────────────
+
+function renderTalks() {
+  const isZh = currentLang === 'zh';
+  const talksData = typeof TALKS !== 'undefined' ? TALKS : [];
+  const talksHtml = talksData.length > 0
+    ? talksData.map(tk => {
+      const linksArr = [];
+      if (tk.slides) linksArr.push(`<a class="pub-link pub-link-slides" href="${tk.slides}" target="_blank">🎞️ Slides</a>`);
+      if (tk.video) linksArr.push(`<a class="pub-link pub-link-video" href="${tk.video}" target="_blank">📽️ Video</a>`);
+      if (tk.book_link) linksArr.push(`<a class="pub-link pub-link-book" href="${tk.book_link}" target="_blank">📚 ${isZh ? (tk.book || '书籍') : (tk.book || 'Book')}</a>`);
+      const linksEl = linksArr.length ? `<div class="talk-links">${linksArr.join('')}</div>` : '';
+      return `
+        <li class="talk-item">
+          <div class="talk-date">${tk.period}</div>
+          <div>
+            <div class="talk-title">"${isZh ? tk.titleZh : tk.titleEn}"</div>
+            <div class="talk-event">${isZh ? tk.eventZh : tk.eventEn}</div>
+            ${linksEl}
+          </div>
+        </li>`;
+    }).join('')
+    : `<li class="talk-item"><div class="talk-event" style="color:var(--text-light)">${isZh ? '暂无讲座' : 'No talks yet.'}</div></li>`;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-container">
+      <ul class="talk-list">${talksHtml}</ul>
+    </div>`;
+}
+
+// ── SERVICE PAGE ──────────────────────────────────────────────
+
+function renderService() {
+  const isZh = currentLang === 'zh';
   const serviceData = typeof SERVICE !== 'undefined' ? SERVICE : [];
   const serviceHtml = serviceData.length > 0
     ? serviceData.map(cat => {
@@ -601,39 +663,8 @@ function renderActivities() {
 
   document.getElementById('main-content').innerHTML = `
     <div class="page-container">
-
-      <div class="tab-header">
-        <button class="tab-btn active" onclick="switchTab(this,'tab-news')">
-          ${isZh ? '🔥 新闻' : '🔥 News'} (${newsData.length})
-        </button>
-        <button class="tab-btn" onclick="switchTab(this,'tab-talks')">
-          ${isZh ? '💬 讲座' : '💬 Talks'} (${talksData.length})
-        </button>
-        <button class="tab-btn" onclick="switchTab(this,'tab-service')">
-          ${isZh ? '👥 学术服务' : '👥 Service'}
-        </button>
-      </div>
-
-      <div id="tab-news" class="tab-panel active">
-        <ul class="news-list">${newsHtml}</ul>
-      </div>
-
-      <div id="tab-talks" class="tab-panel">
-        <ul class="talk-list">${talksHtml}</ul>
-      </div>
-
-      <div id="tab-service" class="tab-panel">
-        ${serviceHtml}
-      </div>
+      ${serviceHtml}
     </div>`;
-}
-
-function switchTab(btn, tabId) {
-  const container = btn.closest('.page-container') || document;
-  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(tabId).classList.add('active');
 }
 
 // ── CV PAGE ───────────────────────────────────────────────────
@@ -762,6 +793,36 @@ function renderCV() {
       </div>`;
   }).join('');
 
+  // Research Projects
+  const projectsData = typeof PROJECTS !== 'undefined' ? PROJECTS : [];
+  const renderCvProjectGroup = (label, items) => {
+    if (items.length === 0) return '';
+    const rows = items.map(p => {
+      const statusLabel = p.status === 'ongoing'
+        ? (isZh ? '在研' : 'Ongoing')
+        : (isZh ? '已结题' : 'Completed');
+      const roleLabel = isZh ? p.roleZh : p.roleEn;
+      const fundingLabel = isZh ? p.fundingZh : p.fundingEn;
+      return `
+        <div class="cv-entry">
+          <div class="cv-entry-date">${p.period}</div>
+          <div class="cv-entry-content">
+            <div class="cv-entry-title">${isZh ? p.titleZh : p.titleEn}</div>
+            <div class="cv-entry-sub">${isZh ? p.sourceZh : p.sourceEn}</div>
+            <div class="cv-entry-detail">${roleLabel} · ${statusLabel}${fundingLabel ? ` · ${fundingLabel}` : ''}</div>
+          </div>
+        </div>`;
+    }).join('');
+    return `<div style="margin-bottom:.65rem">
+      <div style="font-weight:600;font-size:.85rem;color:var(--text-muted);margin-bottom:.25rem">${label}</div>
+      ${rows}
+    </div>`;
+  };
+  const projectsHtml = projectsData.length > 0
+    ? renderCvProjectGroup(isZh ? '主持项目' : 'As Principal Investigator', projectsData.filter(p => p.roleGroup === 'pi'))
+      + renderCvProjectGroup(isZh ? '参与项目' : 'As Core Member & Participant', projectsData.filter(p => p.roleGroup !== 'pi'))
+    : `<div class="cv-entry-detail">${isZh ? '（暂无）' : '(None)'}</div>`;
+
   // Talks
   const talksData = typeof TALKS !== 'undefined' ? TALKS : [];
   const talksHtml = talksData.map(tk => `
@@ -807,8 +868,8 @@ function renderCV() {
             <div class="cv-affiliation">${t(PROFILE.lab)}</div>
             <div class="cv-affiliation cv-research-line">
               ${isZh
-      ? '研究方向：SAT 求解 · SMT 求解 · EDA 形式化验证'
-      : 'Research Interests: SAT Solving · SMT Solving · EDA Formal Verification'}
+      ? '研究方向：<span style="color:#dc2626">约束求解</span> · <span style="color:#dc2626">形式化方法</span> · <span style="color:#dc2626">EDA</span> · <span style="color:#dc2626">Agent 安全</span>'
+      : 'Research Interests: <span style="color:#dc2626">Constraint Solving</span> · <span style="color:#dc2626">Formal Methods</span> · <span style="color:#dc2626">EDA</span> · <span style="color:#dc2626">Agent Security</span>'}
             </div>
             <div class="cv-contact" style="margin-top:.5rem">
           <span><i class="fas fa-envelope"></i> <a href="mailto:${PROFILE.email}">${isZh ? '邮箱' : 'Email'}</a></span>
@@ -837,6 +898,12 @@ function renderCV() {
       <div class="cv-section">
         <div class="cv-section-title">${isZh ? '竞赛成绩' : 'Competition Results'}</div>
         ${compSummaryHtml}
+      </div>
+
+      <!-- Research Projects -->
+      <div class="cv-section">
+        <div class="cv-section-title">${isZh ? '科研项目' : 'Research Projects'}</div>
+        ${projectsHtml}
       </div>
 
       <!-- Conference Papers -->
@@ -948,7 +1015,9 @@ function render() {
     case 'publications': renderPublications(); break;
     case 'honors': renderHonors(); break;
     case 'competitions': renderCompetitions(); break;
-    case 'activities': renderActivities(); break;
+    case 'projects': renderProjects(); break;
+    case 'talks': renderTalks(); break;
+    case 'service': renderService(); break;
     case 'cv': renderCV(); break;
     default: renderHome();
   }

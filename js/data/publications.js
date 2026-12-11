@@ -13,6 +13,38 @@ const PUB_NOTE = {
 
 const CONFERENCE_PAPERS = [
   {
+    id: 'C20',
+    featured: false,
+    image: 'images/date27-riscorr.jpg',
+    title: 'RISCorr: Resource-Aware Inductive Signal Correspondence',
+    authors: 'Xiran Zhao, <strong>Xindi Zhang</strong>*, Alan Mishchenko, John Wawrzynek',
+    venue: 'DATE 2027', venueFull: 'Design, Automation and Test in Europe Conference',
+    year: 2027, ccf: 'B',
+    links: []
+  },
+  {
+    id: 'C19',
+    featured: false,
+    image: 'images/aaai27-rethinking.png',
+    title: 'Rethinking Clause Management for CDCL SAT Solvers',
+    authors: 'Yalun Cai, <strong>Xindi Zhang</strong>*, Zhengyuan Shi, Mengxia Tao, Qiang Xu',
+    venue: 'AAAI 2027', venueFull: 'AAAI Conference on Artificial Intelligence',
+    year: 2027, ccf: 'A',
+    links: [
+      { label: 'arXiv', url: 'https://arxiv.org/abs/2602.20829', type: 'paper' }
+    ]
+  },
+  {
+    id: 'C18',
+    featured: false,
+    image: 'images/aaai27-pbs.jpg',
+    title: 'An Effective Hybrid Framework for Pseudo-Boolean Solving through Deep Integration of CDCL and Local Search',
+    authors: 'Yujiao Zhao, Yujie Yuan, Wenxin Chu, <strong>Xindi Zhang</strong>, Yiyuan Wang*',
+    venue: 'AAAI 2027', venueFull: 'AAAI Conference on Artificial Intelligence',
+    year: 2027, ccf: 'A',
+    links: []
+  },
+  {
     id: 'C17',
     featured: false,
     image: 'images/dac26-prs.png',
@@ -34,7 +66,8 @@ const CONFERENCE_PAPERS = [
     year: 2026, ccf: 'A',
     links: [
       { label: 'Paper', url: 'https://link.springer.com/chapter/10.1007/978-3-032-26204-2_5', type: 'paper' },
-      { label: 'FastLEC', url: 'https://github.com/dezhangxd/fastLEC', type: 'code' }
+      { label: 'FastLEC', url: 'https://github.com/dezhangxd/fastLEC', type: 'code' },
+      { label: 'Slides', url: 'https://drive.google.com/file/d/1Gla35rp5nhIafP90iYyguHsnUz6IdiHU/view?usp=sharing', type: 'slides' }
     ]
   },
   {

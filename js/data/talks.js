@@ -4,6 +4,62 @@
 
 const TALKS = [
   {
+    period: '2026.11',
+    titleZh: '约束求解驱动的安全分析与可靠性验证',
+    titleEn: 'Constraint-Solving-Driven Security Analysis and Reliability Verification',
+    eventZh: '2026开源鸿蒙技术大会 (安全论坛)',
+    eventEn: 'OpenHarmony Technical Conference 2026 (Security Forum)',
+    slides: 'https://drive.google.com/file/d/10cvgLGldreckZRVa8Tw4ucAhkWI6ISrM/view?usp=sharing'
+  },
+  {
+    period: '2026.11',
+    titleZh: '电路表征SAT求解及等价性验证',
+    titleEn: 'Circuit-Based SAT Solving and Equivalence Checking',
+    eventZh: '中国科学院工业人工智能研究所',
+    eventEn: 'Institute of AI for Industries, CAS',
+    slides: 'https://drive.google.com/file/d/1iRJAoexCrLUl4O8r-7T4f-Vvswn29LnU/view?usp=sharing'
+  },
+  {
+    period: '2026.08',
+    titleZh: 'SAT求解及其应用 (3 min)',
+    titleEn: 'SAT Solving and Its Applications (3 min)',
+    eventZh: '全国理论计算机科学学术年会 NCTCS 2026 (青年学者快闪)',
+    eventEn: 'NCTCS 2026 (Young Scholar Flash Talk)',
+    slides: 'https://drive.google.com/file/d/1W6EIg7povZoW2sgw_xDVuL9c84yl38Jx/view?usp=sharing'
+  },
+  {
+    period: '2026.08',
+    titleZh: 'SAT求解及密码分析应用',
+    titleEn: 'SAT Solving and Its Applications in Cryptanalysis',
+    eventZh: 'HCP 2026 难解问题的理论、算法与应用研讨会 (山东大学)',
+    eventEn: 'HCP 2026 (Shandong University)',
+    slides: 'https://drive.google.com/file/d/1QaXUOc78B5jihTvdZoVhoVybQIrQ2MbK/view?usp=sharing'
+  },
+  {
+    period: '2026.07',
+    titleZh: '基于SAT的形式化验证方法',
+    titleEn: 'SAT-Based Formal Verification Methods',
+    eventZh: '北京中关村学院',
+    eventEn: 'Zhongguancun Academy',
+    slides: 'https://drive.google.com/file/d/1P7urM6oSeJmM7hjNTDlIsnM0R5TmeTSQ/view?usp=sharing'
+  },
+  {
+    period: '2026.06',
+    titleZh: '并行SAT求解及等价性验证',
+    titleEn: 'Parallel SAT Solving and Equivalence Checking',
+    eventZh: 'CCF 走进高校 (浙江理工大学)',
+    eventEn: 'CCF University Tour (Zhejiang Sci-Tech University)',
+    slides: 'https://drive.google.com/file/d/1hjmAYnwSOKdUzd9zTtzoSbkqHn6XAKFC/view?usp=sharing'
+  },
+  {
+    period: '2026.05',
+    titleZh: 'FastLEC：基于混合引擎的并行数据通路等价性验证 (25 min)',
+    titleEn: 'FastLEC: Parallel Datapath Equivalence Checking with Hybrid Engines (25 min)',
+    eventZh: 'FM 2026 (日本东京)',
+    eventEn: 'FM 2026 (Tokyo, Japan)',
+    slides: 'https://drive.google.com/file/d/1Gla35rp5nhIafP90iYyguHsnUz6IdiHU/view?usp=sharing'
+  },
+  {
     period: '2025.11–12',
     titleZh: 'SAT求解及EDA形式化技术简述 (1.5h)',
     titleEn: 'Introduction to SAT Solving and EDA Formal Methods (1.5h)',

@@ -8,6 +8,39 @@
 
 const PATENTS = [
   {
+    id: 'P9',
+    title: 'A Method and System for Solving AIG Circuit SAT Problems',
+    titleZh: '一种 AIG 电路 SAT 问题的求解方法及系统',
+    inventors: 'Xindi Zhang, Suijing Guan, Shaowei Cai',
+    inventorsZh: '张昕荻，管穗京，蔡少伟',
+    type: { en: 'Chinese Patent', zh: '中国发明专利' },
+    number: '202611771072.5',
+    date: '2026-11-10',
+    status: 'pending'
+  },
+  {
+    id: 'P8',
+    title: 'A Multi-Core Parallel Solving Method and System for AIG Circuit SAT Problems',
+    titleZh: '面向 AIG 电路 SAT 问题的多核并行求解方法及系统',
+    inventors: 'Xindi Zhang, Suijing Guan, Shaowei Cai',
+    inventorsZh: '张昕荻，管穗京，蔡少伟',
+    type: { en: 'Chinese Patent', zh: '中国发明专利' },
+    number: '202611771067.4',
+    date: '2026-11-10',
+    status: 'pending'
+  },
+  {
+    id: 'P7',
+    title: 'A Satisfiability Solving Method, Apparatus, Device and Medium Based on Inference Support Set',
+    titleZh: '基于推理支撑集的可满足性求解方法、装置、设备及介质',
+    inventors: 'Xindi Zhang, Zhenwei Yang, Chuan Luo, Shaowei Cai',
+    inventorsZh: '张昕荻，杨振炜，罗川，蔡少伟',
+    type: { en: 'Chinese Patent', zh: '中国发明专利' },
+    number: '202611734840.X',
+    date: '2026-11-04',
+    status: 'pending'
+  },
+  {
     id: 'P6',
     title: 'A Method for Distributed Datapath Combinational Equivalence Checking and Distributed Server',
     titleZh: '分布式数据通路组合等价性验证方法及分布式服务器',
