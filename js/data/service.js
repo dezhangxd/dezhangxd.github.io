@@ -12,7 +12,8 @@ const SERVICE = [
       { en: 'Integration, the VLSI Journal', zh: 'Integration, the VLSI Journal' },
       { en: 'IEEE Transactions on Information Forensics and Security (T-IFS)', zh: 'IEEE Transactions on Information Forensics and Security (T-IFS)' },
       { en: 'Journal of Systems Architecture (JSA)', zh: 'Journal of Systems Architecture (JSA)' },
-      { en: 'International Journal of Computational Intelligence Systems (IJCIS)', zh: 'International Journal of Computational Intelligence Systems (IJCIS)' }
+      { en: 'International Journal of Computational Intelligence Systems (IJCIS)', zh: 'International Journal of Computational Intelligence Systems (IJCIS)' },
+      { en: 'SoftwareX', zh: 'SoftwareX' }
     ]
   },
   {
