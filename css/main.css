@@ -427,9 +427,30 @@ body {
 
 .profile-info .position {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text);
-  margin-bottom: .2rem;
+  margin-bottom: .18rem;
+  line-height: 1.55;
+}
+
+.position-title,
+.role-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.position-sep {
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.position-affil {
+  font-size: .92em;
+  font-weight: 400;
+}
+
+.nowrap-phrase {
+  white-space: nowrap;
 }
 
 .profile-info .affiliation {
@@ -439,14 +460,12 @@ body {
 }
 
 .profile-info .lab-line {
-  font-size: .85rem;
-  color: var(--text-light);
+  font-size: .9rem;
+  color: var(--text);
   margin-bottom: .15rem;
 }
 
-.profile-info .advisor-line {
-  font-size: .85rem;
-  color: var(--text-light);
+.profile-info .lab-line-last {
   margin-bottom: .8rem;
 }
 
@@ -1309,13 +1328,19 @@ body[data-page="cv"] .lab-extra {
 
 .cv-position {
   font-size: 1rem;
+  font-weight: 400;
   color: var(--text);
-  margin-bottom: .15rem;
+  margin-bottom: .18rem;
+  line-height: 1.5;
 }
 
 .cv-affiliation {
   font-size: .9rem;
-  color: var(--text-muted);
+  color: var(--text);
+  margin-bottom: .15rem;
+}
+
+.cv-affiliation-last {
   margin-bottom: .5rem;
 }
 

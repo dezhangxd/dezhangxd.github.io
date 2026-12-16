@@ -7,19 +7,19 @@ const PROFILE = {
   nameZh: '张昕荻',
   title: {
     en: 'Associate Professor',
-    zh: '副研究员 & 重点实验室副书记'
+    zh: '副研究员'
   },
   affiliation: {
-    en: '<a href="http://www.iscas.ac.cn" target="_blank">Institute of Software, Chinese Academy of Sciences (ISCAS)</a>',
-    zh: '<a href="http://www.iscas.ac.cn" target="_blank">中国科学院软件研究所</a>'
+    en: '<a href="http://www.iscas.ac.cn" target="_blank" rel="noopener noreferrer">Institute of Software, <span class="nowrap-phrase">Chinese Academy of Sciences (ISCAS)</span></a>',
+    zh: '<a href="http://www.iscas.ac.cn" target="_blank" rel="noopener noreferrer">中国科学院软件研究所</a>'
   },
-  lab: {
-    en: '<a href="http://solver.ios.ac.cn/" target="_blank">Constraint Solving Lab</a> · <a href="http://klss.ios.ac.cn/" target="_blank">Key Lab of System Software (CAS)</a>',
-    zh: '<a href="http://solver.ios.ac.cn/" target="_blank">约束求解与决策智能研究中心</a> · <a href="http://klss.ios.ac.cn/" target="_blank">基础软件与系统重点实验室（中科院）</a>'
+  centerRole: {
+    en: '<span class="role-title">Deputy Director</span>, <a href="http://solver.ios.ac.cn/en/" target="_blank" rel="noopener noreferrer">Constraint Solving Lab</a>',
+    zh: '<a href="http://solver.ios.ac.cn/" target="_blank" rel="noopener noreferrer">约束求解与决策智能研究中心</a><span class="role-title">副主任</span>'
   },
-  advisor: {
-    en: 'Group led by <a href="http://people.ucas.ac.cn/~caisw" target="_blank">Prof. Shaowei Cai</a>',
-    zh: '课题组负责人：<a href="http://people.ucas.ac.cn/~caisw" target="_blank">蔡少伟研究员</a>'
+  labRole: {
+    en: '<a href="http://klss.ios.ac.cn/" target="_blank" rel="noopener noreferrer">Key Lab of System Software (CAS)</a>',
+    zh: '<a href="http://klss.ios.ac.cn/" target="_blank" rel="noopener noreferrer">基础软件与系统重点实验室</a><span class="role-title">副书记</span>'
   },
   location: { en: 'Beijing, China', zh: '北京，中国' },
   email: 'dezhangxd@163.com',
@@ -27,7 +27,7 @@ const PROFILE = {
   googleScholar: 'https://scholar.google.com.hk/citations?user=eRVlyBEAAAAJ&hl=zh-CN',
   orcid: 'https://orcid.org/0000-0001-5541-7194',
   avatar: 'images/avatar.png',
-  lastUpdated: '2026-12-12',
+  lastUpdated: { en: 'Dec. 16, 2026', zh: '2026年12月16日' },
 
   bioEn: [
     'My research interests are <span style="color:#dc2626">constraint solving</span>, <span style="color:#dc2626">formal methods</span>, <span style="color:#dc2626">EDA</span>, and <span style="color:#dc2626">agent security</span>.'
@@ -56,11 +56,20 @@ const PROFILE = {
 const EDUCATION = [
   {
     period: { en: 'Nov. 2026 – Present', zh: '2026年11月 – 至今' },
-    degree: { en: 'Associate Professor', zh: '副研究员，重点实验室党支部副书记' },
+    degree: {
+      en: 'Associate Professor, Deputy Director of Constraint Solving Lab',
+      zh: '副研究员，研究中心副主任，重点实验室党支部副书记'
+    },
     institution: { en: 'Institute of Software, Chinese Academy of Sciences', zh: '中国科学院软件研究所' },
     location: { en: 'Beijing, China', zh: '北京，中国' },
-    dept: { en: 'Key Lab of System Software (CAS)', zh: '基础软件与系统重点实验室' },
-    detail: { en: '', zh: '' }
+    dept: {
+      en: '<a href="http://solver.ios.ac.cn/en/" target="_blank" rel="noopener noreferrer">Constraint Solving Lab</a> · <a href="http://klss.ios.ac.cn/" target="_blank" rel="noopener noreferrer">Key Lab of System Software (CAS)</a>',
+      zh: '<a href="http://solver.ios.ac.cn/" target="_blank" rel="noopener noreferrer">约束求解与决策智能研究中心</a> · <a href="http://klss.ios.ac.cn/" target="_blank" rel="noopener noreferrer">基础软件与系统重点实验室</a>'
+    },
+    detail: {
+      en: 'Deputy Director of Constraint Solving Lab since Dec. 2026.',
+      zh: '2026年12月起任约束求解与决策智能研究中心副主任。'
+    }
   },
   {
     period: { en: 'Jul. 2024 – Oct. 2026', zh: '2024年7月 – 2026年10月' },

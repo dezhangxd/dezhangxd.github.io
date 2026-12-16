@@ -59,8 +59,9 @@ function renderNav() {
 
 function renderFooter() {
   const year = new Date().getFullYear();
-  const updated = PROFILE.lastUpdated
-    ? (currentLang === 'zh' ? ` · 最后更新：${PROFILE.lastUpdated}` : ` · Last updated: ${PROFILE.lastUpdated}`)
+  const updatedText = t(PROFILE.lastUpdated);
+  const updated = updatedText
+    ? (currentLang === 'zh' ? ` · 最后更新：${updatedText}` : ` · Last updated: ${updatedText}`)
     : '';
   const note = currentLang === 'zh'
     ? `© ${year} ${PROFILE.nameZh} · ${PROFILE.nameEn}${updated}`
@@ -145,10 +146,9 @@ function renderHome() {
               <a class="contact-link" href="${PROFILE.orcid}" target="_blank" title="ORCID"><i class="fab fa-orcid"></i></a>
             </div>
           </div>
-          <div class="position">${t(PROFILE.title)}</div>
-          <div class="affiliation">${t(PROFILE.affiliation)}</div>
-          <div class="lab-line">${t(PROFILE.lab)}</div>
-          <div class="advisor-line">${t(PROFILE.advisor)}</div>
+          <div class="position"><span class="position-title">${t(PROFILE.title)}</span><span class="position-sep"> · </span><span class="position-affil">${t(PROFILE.affiliation)}</span></div>
+          <div class="lab-line">${t(PROFILE.centerRole)}</div>
+          <div class="lab-line lab-line-last">${t(PROFILE.labRole)}</div>
           <div class="bio-text">${bioParas}</div>
           <ul class="highlights-list">${hls}</ul>
           ${recruitingEl}
@@ -169,7 +169,7 @@ function renderHome() {
       </section>
 
     </div>`;
-  requestAnimationFrame(() => requestAnimationFrame(adjustHomeNameSub()));
+  requestAnimationFrame(() => requestAnimationFrame(adjustHomeNameSub));
 }
 
 function toggleNewsMore(btn) {
@@ -651,7 +651,7 @@ function renderService() {
   const serviceHtml = serviceData.length > 0
     ? serviceData.map(cat => {
       const items = cat.items.map(it =>
-        `<li class="service-item">${isZh ? it.zh : it.en}</li>`
+        `<li class="service-item"><span>${isZh ? it.zh : it.en}</span></li>`
       ).join('');
       return `
           <div class="service-category">
@@ -863,9 +863,9 @@ function renderCV() {
               <div class="cv-name">${cvNameMain}</div>
               <div class="cv-name-sub">${cvNameSub}</div>
             </div>
-            <div class="cv-position">${t(PROFILE.title)}</div>
-            <div class="cv-affiliation">${t(PROFILE.affiliation)}</div>
-            <div class="cv-affiliation">${t(PROFILE.lab)}</div>
+            <div class="cv-position"><span class="position-title">${t(PROFILE.title)}</span><span class="position-sep"> · </span><span class="position-affil">${t(PROFILE.affiliation)}</span></div>
+            <div class="cv-affiliation">${t(PROFILE.centerRole)}</div>
+            <div class="cv-affiliation cv-affiliation-last">${t(PROFILE.labRole)}</div>
             <div class="cv-affiliation cv-research-line">
               ${isZh
       ? '研究方向：<span style="color:#dc2626">约束求解</span> · <span style="color:#dc2626">形式化方法</span> · <span style="color:#dc2626">EDA</span> · <span style="color:#dc2626">Agent 安全</span>'

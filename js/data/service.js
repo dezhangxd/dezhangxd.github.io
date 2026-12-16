@@ -39,6 +39,10 @@ const SERVICE = [
     category: { en: 'Administrative Positions', zh: '行政兼职' },
     items: [
       {
+        en: 'Deputy Director, <a href="http://solver.ios.ac.cn/en/" target="_blank" rel="noopener noreferrer">Constraint Solving Lab</a>, ISCAS (Dec. 2026 – Present)',
+        zh: '中科院软件所<a href="http://solver.ios.ac.cn/" target="_blank" rel="noopener noreferrer">约束求解与决策智能研究中心</a>副主任（2026.12 – 至今）'
+      },
+      {
         en: 'Deputy Secretary, Key Lab of System Software Party Branch, ISCAS',
         zh: '中科院软件所基础软件与系统重点实验室党支部副书记'
       }
